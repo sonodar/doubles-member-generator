@@ -27,9 +27,7 @@ vi.mock("@aws-sdk/lib-dynamodb", () => ({
 }));
 
 vi.mock("web-push", () => ({
-	default: {
-		sendNotification: (...args: unknown[]) => mockWebPushSend(...args),
-	},
+	sendNotification: (...args: unknown[]) => mockWebPushSend(...args),
 }));
 
 vi.mock("./setup", () => ({
