@@ -35,6 +35,47 @@ const tabToWarningType: Record<MemberCountVariant, WarningType | null> = {
 	totalRestCount: null, // 総休憩は警告対象外
 };
 
+function CountPain({
+	id,
+	value,
+	level,
+	isMember,
+	warningState,
+}: {
+	id: number;
+	value: number;
+	level: keyof typeof outlierLevelColors;
+	isMember: boolean;
+	warningState: WarningState;
+}) {
+	const color = !isMember ? "gray" : outlierLevelColors[level];
+
+	return (
+		<Box bg={color} color={isMember ? "" : "white"} data-member-id={id} data-highlight={level}>
+			<Center>
+				<HStack gap={1}>
+					<Box w="2em" textAlign="right">
+						<Heading as={"label"} size={"md"}>
+							{id}
+						</Heading>
+					</Box>
+					<Heading as={"label"} size={"md"}>
+						:
+					</Heading>
+					<Box w="2em" textAlign="right">
+						<Text fontSize={"md"}>{value}</Text>
+					</Box>
+					<Text fontSize={"md"}>回</Text>
+					<Box w="1em" display="flex" justifyContent="center">
+						<WarningIndicator memberId={id} warningState={warningState} size="sm" />
+					</Box>
+				</HStack>
+			</Center>
+			{isMember && <Separator />}
+		</Box>
+	);
+}
+
 export default function MemberCountPane({ settings, showLeftMember, defaultTabIndex }: Props) {
 	const [tabIndex, setTabIndex] = useState(defaultTabIndex || 0);
 	const memberCountVariant = memberCountVariants[tabIndex];
@@ -72,37 +113,6 @@ export default function MemberCountPane({ settings, showLeftMember, defaultTabIn
 		[warningState, currentWarningType],
 	);
 
-	function CountPain({ id, variant }: { id: number; playCount?: number; variant: MemberCountVariant }) {
-		const value = getValue(variant, id);
-		const level = getLevel(variant, id);
-		const color = !members.includes(id) ? "gray" : outlierLevelColors[level];
-
-		return (
-			<Box bg={color} color={members.includes(id) ? "" : "white"} data-member-id={id} data-highlight={level}>
-				<Center>
-					<HStack gap={1}>
-						<Box w="2em" textAlign="right">
-							<Heading as={"label"} size={"md"}>
-								{id}
-							</Heading>
-						</Box>
-						<Heading as={"label"} size={"md"}>
-							:
-						</Heading>
-						<Box w="2em" textAlign="right">
-							<Text fontSize={"md"}>{value}</Text>
-						</Box>
-						<Text fontSize={"md"}>回</Text>
-						<Box w="1em" display="flex" justifyContent="center">
-							<WarningIndicator memberId={id} warningState={filteredWarningState} size="sm" />
-						</Box>
-					</HStack>
-				</Center>
-				{members.includes(id) && <Separator />}
-			</Box>
-		);
-	}
-
 	return (
 		<Tabs.Root value={String(tabIndex)} onValueChange={(e) => setTabIndex(Number(e.value))} variant={"enclosed"}>
 			<Tabs.List mb="1em">
@@ -114,7 +124,14 @@ export default function MemberCountPane({ settings, showLeftMember, defaultTabIn
 			</Tabs.List>
 			<SimpleGrid minChildWidth="110px" gap={0} color={"gray.600"}>
 				{memberIds.map((id) => (
-					<CountPain key={id} id={id} variant={memberCountVariant} />
+					<CountPain
+						key={id}
+						id={id}
+						value={getValue(memberCountVariant, id)}
+						level={getLevel(memberCountVariant, id)}
+						isMember={members.includes(id)}
+						warningState={filteredWarningState}
+					/>
 				))}
 			</SimpleGrid>
 		</Tabs.Root>

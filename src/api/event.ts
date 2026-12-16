@@ -3,7 +3,7 @@ import { type CurrentSettings, type GameMembers, join, leave, replayGenerate, re
 import { client, type Schema } from "./client";
 import { type Event, type EventPayload, EventType, type InitializeEventPayload } from "./types";
 
-export { EventType, type EventPayload, type Event, type InitializeEventPayload };
+export { type Event, type EventPayload, EventType, type InitializeEventPayload };
 
 type EventModel = Schema["Event"]["type"];
 

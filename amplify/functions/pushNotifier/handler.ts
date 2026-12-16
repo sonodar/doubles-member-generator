@@ -2,7 +2,7 @@ import { type AttributeValue, DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { DeleteCommand, DynamoDBDocumentClient, QueryCommand } from "@aws-sdk/lib-dynamodb";
 import { unmarshall } from "@aws-sdk/util-dynamodb";
 import type { DynamoDBRecord, DynamoDBStreamHandler } from "aws-lambda";
-import webpush from "web-push";
+import * as webpush from "web-push";
 import { type EventPayload, type EventType, EventType as EventTypes, type PushPayload } from "../../../src/api/types";
 import type { Schema } from "../../data/resource";
 import { setupVapidDetails } from "./setup";
