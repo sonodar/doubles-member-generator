@@ -20,6 +20,11 @@
 	// 対象マネージャー: npmとGitHub Actions
 	"enabledManagers": ["npm", "github-actions"],
 
+	// npm 12では、bundleDependenciesを含むパッケージのlockfile生成が
+	// EALLOWREMOTEで失敗するため、Renovateが使うnpmを11系に寄せる。
+	// pnpm移行のときに、この制限を外す。
+	"constraints": { "npm": "^11.0.0" },
+
 	// サプライチェーン攻撃対策: 新規リリースから7日間の猶予期間を設ける
 	// internalChecksFilter: strict により、猶予期間中はPR/ブランチを作成しない
 	"minimumReleaseAge": "7 days",
