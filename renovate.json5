@@ -22,7 +22,7 @@
 
 	// npm 12では、bundleDependenciesを含むパッケージのlockfile生成が
 	// EALLOWREMOTEで失敗するため、Renovateが使うnpmを11系に寄せる。
-	// npm側の不具合が直ったら、この制限を外す（月1回確認する）。
+	// pnpm移行のときに、この制限を外す。
 	"constraints": { "npm": "^11.0.0" },
 
 	// サプライチェーン攻撃対策: 新規リリースから7日間の猶予期間を設ける
