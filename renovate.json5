@@ -5,7 +5,7 @@
 	"extends": ["config:recommended", ":disableDependencyDashboard"],
 
 	// PRの宛先: staging用ブランチ（develop）
-	"baseBranches": ["develop"],
+	"baseBranchPatterns": ["develop"],
 
 	// 新規PRは月曜午前だけ作成し、既存PRの競合解消は随時行う
 	"timezone": "Asia/Tokyo",
