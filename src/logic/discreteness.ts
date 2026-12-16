@@ -23,7 +23,7 @@ function splitPlayedMembers({ histories, members, gameCounts }: Omit<CurrentSett
 	return members.reduce(
 		(splitMembers, id) => {
 			const count = gameCounts[id];
-			if (!count || !count.playCount) {
+			if (!count?.playCount) {
 				splitMembers.notPlayed.push(id);
 			} else {
 				splitMembers.played.push(id);

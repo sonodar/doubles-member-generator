@@ -47,7 +47,7 @@ export default function InitialSettingPane({ previousSettings, onStart }: Props)
 				<Center>
 					<Stack gap={5} w="100%">
 						<HStack>
-							<Image src={logo} boxSize="24px" borderRadius={"md"} />
+							<Image src={logo} alt="" boxSize="24px" borderRadius={"md"} />
 							<Heading as="h1" size="sm">
 								ダブルスメンバー決めるくん
 							</Heading>

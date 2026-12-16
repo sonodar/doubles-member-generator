@@ -113,7 +113,7 @@ function average(array: number[]): number {
 }
 
 // 最頻値を求める (未使用: 平均とどちらがいいか)
-function mode(array: number[], ifIsEquals: (a: number, b: number) => number = (a, b) => (a > b ? a : b)): number {
+function mode(array: number[], ifIsEquals: (a: number, b: number) => number = (a, b) => Math.max(a, b)): number {
 	const counts = array.reduce((acc, item) => acc.set(item, (acc.get(item) || 0) + 1), new Map<number, number>());
 
 	const { maxItem } = Array.from(counts.entries()).reduce(
