@@ -8,17 +8,13 @@ function formatDate(date: string) {
 	return format(new Date(date), "YYYY/MM/DD HH:mm");
 }
 
-export default function HistoryPane(props: { histories?: History[]; showPairMessage?: boolean; offset?: number }) {
-	const settingsHistories = useSettings().histories;
-	const rawHistories = props.histories || settingsHistories;
-	const showPairMessage = props.showPairMessage ?? true;
-	const offset = props.offset ?? 0;
-
-	const [current, previous, ...olds] = rawHistories
-		.map((history, index) => ({ index: index + offset, history }))
-		.reverse();
-
-	const CurrentHistoryPane = ({ members, time, index }: History & { index: number }) => (
+function CurrentHistoryPane({
+	members,
+	time,
+	index,
+	showPairMessage,
+}: History & { index: number; showPairMessage: boolean }) {
+	return (
 		<Box key={members.flat().join(",")} px={4} py={4} borderWidth={1} borderColor="primary.100" borderRadius="md">
 			<Flex px={2} pb={2}>
 				<Heading as={"label"} size={"sm"} color={"primary.300"}>
@@ -37,8 +33,10 @@ export default function HistoryPane(props: { histories?: History[]; showPairMess
 			)}
 		</Box>
 	);
+}
 
-	const PreviousHistoryPane = ({ members, time, index }: History & { index: number }) => (
+function PreviousHistoryPane({ members, time, index }: History & { index: number }) {
+	return (
 		<Box key={members.flat().join(",")} px={2}>
 			<Flex p={2}>
 				<Heading as={"label"} size={"sm"} color={"gray.500"}>
@@ -52,14 +50,16 @@ export default function HistoryPane(props: { histories?: History[]; showPairMess
 			<CourtMembersPane members={members} single={false} archive={true} />
 		</Box>
 	);
+}
 
-	const OlderHistoryPane = ({
-		members,
-		time,
-		index,
-	}: History & {
-		index: number;
-	}) => (
+function OlderHistoryPane({
+	members,
+	time,
+	index,
+}: History & {
+	index: number;
+}) {
+	return (
 		<Box key={members.flat().join(",")} px={2}>
 			<Flex p={2}>
 				<Heading as={"label"} size={"sm"} color={"gray.500"}>
@@ -73,10 +73,21 @@ export default function HistoryPane(props: { histories?: History[]; showPairMess
 			<CourtMembersPane members={members} single={false} archive={true} />
 		</Box>
 	);
+}
+
+export default function HistoryPane(props: { histories?: History[]; showPairMessage?: boolean; offset?: number }) {
+	const settingsHistories = useSettings().histories;
+	const rawHistories = props.histories || settingsHistories;
+	const showPairMessage = props.showPairMessage ?? true;
+	const offset = props.offset ?? 0;
+
+	const [current, previous, ...olds] = rawHistories
+		.map((history, index) => ({ index: index + offset, history }))
+		.reverse();
 
 	return (
 		<Stack gap={3} w={"100%"}>
-			{current && <CurrentHistoryPane {...current.history} index={current.index} />}
+			{current && <CurrentHistoryPane {...current.history} index={current.index} showPairMessage={showPairMessage} />}
 			{previous && <PreviousHistoryPane {...previous.history} index={previous.index} />}
 			{olds &&
 				olds.length > 0 &&

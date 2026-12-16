@@ -44,8 +44,8 @@ export default function WarningConfirmDialog({ warningState, open, onAdjust, onC
 			okColorPalette="orange"
 		>
 			<List.Root as="ul" ps={4}>
-				{warningState.warnings.map((warning, index) => (
-					<List.Item key={`${warning.memberId}-${warning.type}-${index}`}>{formatWarningMessage(warning)}</List.Item>
+				{warningState.warnings.map((warning) => (
+					<List.Item key={`${warning.memberId}-${warning.type}`}>{formatWarningMessage(warning)}</List.Item>
 				))}
 			</List.Root>
 		</ConfirmDialog>
