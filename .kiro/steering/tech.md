@@ -8,7 +8,7 @@ SPAベースのフルスタックWebアプリケーション。Viteをビルド�
 
 - **Language**: TypeScript（strict mode）
 - **Framework**: Vite + React 18
-- **Runtime**: Node.js 22+
+- **Runtime**: Node.js 24+
 - **Backend**: AWS Amplify Gen2（AppSync GraphQL + DynamoDB）
 - **Routing**: React Router DOM 7.x
 
@@ -40,7 +40,7 @@ SPAベースのフルスタックWebアプリケーション。Viteをビルド�
 ## Development Environment
 
 ### Required Tools
-- Node.js 22+
+- Node.js 24+
 - pnpm 12.29.0（`package.json`の`packageManager`で固定）
 - AWS Amplify Gen2 CLI（`@aws-amplify/backend-cli`）
 
