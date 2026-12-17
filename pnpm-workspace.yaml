@@ -1,0 +1,12 @@
+# アプリとLambdaは一部の間接依存を直接参照するため、npmと同じ平坦な配置を使う。
+nodeLinker: hoisted
+autoInstallPeers: true
+
+# 依存パッケージのビルドスクリプトは実行しない。
+# pnpm 12は未承認のスクリプトがあるとinstallが失敗するため、明示的に拒否する。
+allowBuilds:
+  "@aws-amplify/hosting": false
+  "@parcel/watcher": false
+  core-js: false
+  esbuild: false
+  fsevents: false
