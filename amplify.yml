@@ -3,6 +3,7 @@ backend:
   phases:
     build:
       commands:
+        - nvm install 24
         # 正確なバージョンはpackage.jsonのpackageManagerで固定する
         - npm install -g pnpm@12
         - pnpm install --frozen-lockfile --store-dir .pnpm-store
@@ -14,6 +15,9 @@ backend:
           fi
 frontend:
   phases:
+    preBuild:
+      commands:
+        - nvm use 24
     build:
       commands:
         - pnpm run build
