@@ -41,19 +41,19 @@ SPAベースのフルスタックWebアプリケーション。Viteをビルド�
 
 ### Required Tools
 - Node.js 22+
-- npm
+- pnpm 12.29.0（`package.json`の`packageManager`で固定）
 - AWS Amplify Gen2 CLI（`@aws-amplify/backend-cli`）
 
 ### Common Commands
 ```bash
-# Dev: npm run dev
-# Build: npm run build
-# Test: npm run test
-# Lint: npm run lint
-# Format: npm run format
-# TypeCheck: npm run typecheck
-# All fixes: npm run fix
-# Amplify Sandbox: npm run sandbox (ampx sandbox)
+# Dev: pnpm run dev
+# Build: pnpm run build
+# Test: pnpm run test
+# Lint: pnpm run lint
+# Format: pnpm run format
+# TypeCheck: pnpm run typecheck
+# All fixes: pnpm run fix
+# Amplify Sandbox: pnpm run sandbox (ampx sandbox)
 ```
 
 ## Key Technical Decisions
