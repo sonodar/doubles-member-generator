@@ -19,9 +19,9 @@ jobs:
       typecheck: ${{ steps.filter.outputs.typecheck }}
       test: ${{ steps.filter.outputs.test }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36 # v3.0.2
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
         with:
           base: develop
@@ -35,6 +35,8 @@ jobs:
               - '*.ts'
               - '*.html'
               - '.kiro/**'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
             typecheck:
               - 'src/**'
               - 'amplify/**'
@@ -42,13 +44,17 @@ jobs:
               - 'vite.config.ts'
               - 'vitest.config.ts'
               - 'package.json'
-              - 'package-lock.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - '.github/actions/prepare-ci/**'
             test:
               - 'src/**'
               - 'vitest.config.ts'
               - 'vite.config.ts'
               - 'package.json'
-              - 'package-lock.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - '.github/actions/prepare-ci/**'
 
   lint:
     name: Lint
@@ -58,13 +64,13 @@ jobs:
       !(failure() || cancelled())
         && (needs.changes.outputs.lint == 'true' || github.event_name == 'schedule')
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Prepare CI environment
         uses: ./.github/actions/prepare-ci
 
       - name: Run lint
-        run: npm run lint
+        run: pnpm run lint
 
   typecheck:
     name: Type Check
@@ -74,14 +80,14 @@ jobs:
       !(failure() || cancelled())
         && (needs.changes.outputs.typecheck == 'true' || github.event_name == 'schedule')
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Prepare CI environment
         uses: ./.github/actions/prepare-ci
         with: { with-amplify-outputs: true }
 
       - name: Run typecheck
-        run: npm run typecheck
+        run: pnpm run typecheck
 
   test:
     name: Test
@@ -93,17 +99,17 @@ jobs:
     env:
       TZ: Asia/Tokyo
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Prepare CI environment
         uses: ./.github/actions/prepare-ci
         with: { with-amplify-outputs: true }
 
       - name: Run tests with coverage
-        run: npm test -- --coverage
+        run: pnpm run test --coverage
 
       - name: Upload coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-report
           path: coverage/
