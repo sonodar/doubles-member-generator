@@ -3,12 +3,15 @@ name: CI
 on:
   push:
     branches-ignore: [develop, main]
+  pull_request:
+    branches: [main]
   schedule:
     # 毎週金曜日 3:00 JST (= 木曜日 18:00 UTC)
     - cron: '0 18 * * 4'
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   changes:
